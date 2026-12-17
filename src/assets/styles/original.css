@@ -76,128 +76,6 @@ a {
   }
 }
 
-/* Apply animation to Hero Text on load */
-.carousel-caption h5, 
-.carousel-caption p, 
-.carousel-caption .btn {
-  animation: fadeInUp 1s ease-out forwards;
-  opacity: 0; /* Star hidden */
-}
-
-.carousel-caption h5 { animation-delay: 0.3s; }
-.carousel-caption p { animation-delay: 0.5s; }
-.carousel-caption .btn { animation-delay: 0.7s; }
-
-/* =========================================
-   4. Navbar Styling (Modern Premium)
-   ========================================= */
-.navbar {
-  background-color: rgba(255, 255, 255, 0.85) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  padding: 1.2rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  transition: var(--transition);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
-}
-
-.navbar-brand img {
-  height: 55px;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
-  transition: var(--transition);
-}
-
-.navbar-brand:hover img {
-  transform: scale(1.05);
-}
-
-.nav-link {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  color: var(--secondary-color) !important;
-  margin: 0 15px; /* More breathing room */
-  position: relative;
-  transition: var(--transition);
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 5px 0;
-}
-
-/* Animated Underline Effect */
-.nav-link::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: 0;
-  left: 0; /* Align left for a different feel, or center */
-  background-color: var(--primary-color);
-  transition: width 0.3s ease;
-}
-
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
-}
-
-.nav-link:hover {
-  color: var(--primary-color) !important;
-  transform: translateY(-2px);
-}
-
-.nav-link.active {
-  color: var(--primary-color) !important;
-}
-
-/* Search Bar Modernization */
-.navbar .form-control {
-  background-color: transparent;
-  border: none;
-  border-bottom: 1px solid #ccc;
-  border-radius: 0;
-  padding: 5px 10px;
-  box-shadow: none;
-  font-family: var(--font-sans);
-  transition: var(--transition);
-  width: 200px;
-}
-
-.navbar .form-control:focus {
-  border-color: var(--primary-color);
-  width: 240px; /* Expand on focus */
-}
-
-.btn-search {
-  background-color: transparent;
-  color: var(--secondary-color);
-  border: 1px solid var(--secondary-color);
-  border-radius: 30px;
-  padding: 6px 20px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-left: 10px;
-  transition: var(--transition);
-}
-
-.btn-search:hover {
-  background-color: var(--secondary-color);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-.navbar-toggler {
-  border: none;
-  outline: none;
-  box-shadow: none !important;
-}
-
-.navbar-toggler:focus {
-  box-shadow: none;
-}
-
 /* =========================================
    5. Hero Carousel
    ========================================= */
@@ -891,15 +769,6 @@ a {
 
 /* Mobile Devices */
 @media (max-width: 768px) {
-    /* Navbar */
-    .navbar-collapse {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: var(--shadow-lg);
-        margin-top: 15px;
-    }
-
     /* Hero */
     .carousel-caption h5 { font-size: 2.5rem; }
     .carousel-caption p { font-size: 1rem; }
@@ -1219,7 +1088,7 @@ a {
   padding: 80px 8%;
 }
 
-.container {
+.about-section > .container {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1227,7 +1096,7 @@ a {
 }
 
 /* Reverse Layout */
-.reverse .container {
+.about-section.reverse > .container {
   flex-direction: row-reverse;
 }
 
@@ -1298,12 +1167,12 @@ a {
 
 /* Tablet */
 @media (max-width: 992px) {
-  .container {
+  .about-section > .container {
     flex-direction: column;
     text-align: center;
   }
 
-  .reverse .container {
+  .about-section.reverse > .container {
     flex-direction: column;
   }
 

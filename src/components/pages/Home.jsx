@@ -1,4 +1,7 @@
-﻿import { Link } from 'react-router-dom'
+﻿import Link from 'next/link'
+
+import Image from 'next/image'
+import { HeroActions, HeroSocialLinks } from '../home/HeroInteractions.jsx'
 
 export default function Home() {
  return <>
@@ -7,7 +10,7 @@ export default function Home() {
   
 
   {/* Hero Carousel */}
-  <header id="heroCarousel" className="carousel slide" data-bs-ride="carousel">
+  <header id="heroCarousel" className="carousel slide" aria-label="Featured fragrances">
     <div className="carousel-indicators">
       <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" className="active" aria-current="true"
         aria-label="Slide 1"></button>
@@ -16,30 +19,37 @@ export default function Home() {
     </div>
     <div className="carousel-inner">
       <div className="carousel-item active">
-        <img src="/img/Final Banner Design copy 3 1.png" className="d-block w-100" alt="Perfume Banner 1" />
+        <Image src="/img/Final Banner Design copy 3 1.png" fill priority sizes="100vw" className="hero-image" alt="A gentleman holding Abdullah Parfum Tuscan Leather fragrance" />
+        <div className="hero-shade" aria-hidden="true" />
         <div className="carousel-caption">
-          <h5 className="display-4 fw-bold">Timeless Fragrances, Crafted with Soul</h5>
-          <p className="lead">Luxury artisanal perfumes inspired by tradition and modern elegance.</p>
-          <Link to="/products" className="perfume-btn" >View Collection</Link>
+          <p className="hero-eyebrow" data-hero-text>The art of fine fragrance</p>
+          <h1 data-hero-text>Timeless Fragrances,<br /><span>Crafted with Soul</span></h1>
+          <p className="hero-description" data-hero-text>Luxury artisanal perfumes inspired by tradition and modern elegance.</p>
+          <HeroActions primaryLabel="View Collection" />
         </div>
       </div>
       <div className="carousel-item">
-        <img src="/img/Final Banner Design copy 2.png" className="d-block w-100" alt="Perfume Banner 2" />
+        <Image src="/img/Final Banner Design copy 2.png" fill sizes="100vw" className="hero-image" alt="A gentleman presenting Al-Marsoos by Abdullah Parfum" />
+        <div className="hero-shade" aria-hidden="true" />
         <div className="carousel-caption">
-          <h5 className="display-4 fw-bold">Elegance in Every Drop</h5>
-          <p className="lead">Long-lasting, rich, and unforgettable scents.</p>
-          <Link to="/products" className="perfume-btn" >Explore Now</Link>
+          <p className="hero-eyebrow" data-hero-text>The art of fine fragrance</p>
+          <h1 data-hero-text>Elegance in<br /><span>Every Drop</span></h1>
+          <p className="hero-description" data-hero-text>Long-lasting, rich, and unforgettable scents.</p>
+          <HeroActions primaryLabel="Explore Now" />
         </div>
       </div>
       <div className="carousel-item">
-        <img src="/img/Final Banner Design copy.png" className="d-block w-100" alt="Perfume Banner 3" />
+        <Image src="/img/Final Banner Design copy.png" fill sizes="100vw" className="hero-image" alt="A gentleman holding Aura by Abdullah Parfum" />
+        <div className="hero-shade" aria-hidden="true" />
         <div className="carousel-caption">
-          <h5 className="display-4 fw-bold">Refinement Meets Identity</h5>
-          <p className="lead">Discover your signature scent today.</p>
-          <Link to="/products" className="perfume-btn" >Shop Now</Link>
+          <p className="hero-eyebrow" data-hero-text>The art of fine fragrance</p>
+          <h1 data-hero-text>Refinement Meets<br /><span>Identity</span></h1>
+          <p className="hero-description" data-hero-text>Discover your signature scent today.</p>
+          <HeroActions primaryLabel="Shop Now" />
         </div>
       </div>
     </div>
+    <HeroSocialLinks />
     <button className="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
       <span className="carousel-control-prev-icon" aria-hidden="true"></span>
       <span className="visually-hidden">Previous</span>
@@ -53,7 +63,7 @@ export default function Home() {
   {/* Main Content */}
   <main>
     {/* Popular Product Section (New) */}
-    <section className="popular-product-section py-5">
+    <section className="popular-product-section py-5" data-reveal>
       <div className="container py-5">
         <div className="row">
           {/* Section Title Side */}
@@ -66,14 +76,14 @@ export default function Home() {
 
           {/* Products Grid Side */}
           <div className="col-lg-9">
-            <div className="row g-4">
+            <div className="row g-4" data-reveal-stagger>
               {/* Product 1: Aura */}
-              <div className="col-md-4 col-sm-6">
+              <div className="col-md-4 col-sm-6" data-reveal-item>
                 <div className="pop-product-card h-100">
                   <span className="badge-bestseller">Best Sellas</span>
                   <div className="pop-product-img-wrapper">
                     <img src="/img/Aurabox.jpeg" alt="Aura Perfume" />
-                    <Link to="/products/aura" className="btn-cart-icon" >
+                    <Link href="/products/aura" className="btn-cart-icon" >
                       <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                         <path
                           d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z" />
@@ -92,12 +102,12 @@ export default function Home() {
               </div>
 
               {/* Product 2: Al-Marsoos */}
-              <div className="col-md-4 col-sm-6">
+              <div className="col-md-4 col-sm-6" data-reveal-item>
                 <div className="pop-product-card h-100">
                   <span className="badge-bestseller">Best Sellas</span>
                   <div className="pop-product-img-wrapper">
                     <img src="/img/Al-marsoosbox.jpeg" alt="Al-Marsoos Perfume" />
-                    <Link to="/products/al-marsoos" className="btn-cart-icon" >
+                    <Link href="/products/al-marsoos" className="btn-cart-icon" >
                       <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                         <path
                           d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z" />
@@ -116,12 +126,12 @@ export default function Home() {
               </div>
 
               {/* Product 3: Tuscan Leather */}
-              <div className="col-md-4 col-sm-6">
+              <div className="col-md-4 col-sm-6" data-reveal-item>
                 <div className="pop-product-card h-100">
                   <span className="badge-bestseller">Best Sellas</span>
                   <div className="pop-product-img-wrapper">
                     <img src="/img/Tuscan-Leatherbox.jpeg" alt="Tuscan Leather Perfume" />
-                    <Link to="/products/tuscan-leather" className="btn-cart-icon" >
+                    <Link href="/products/tuscan-leather" className="btn-cart-icon" >
                       <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                         <path
                           d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z" />
@@ -146,14 +156,14 @@ export default function Home() {
 
     {/* About Us Redesign Section */}
     {/* Following the layout: Image Left | Text Right */}
-    <section className="about-redesign-section py-5">
+    <section className="about-redesign-section py-5" data-reveal>
       <div className="container py-5">
         <div className="row align-items-center g-5">
           {/* Left Side: Image */}
           <div className="col-lg-6">
             <div className="about-image-container text-center">
               {/* Using a placeholder box image from the img folder */}
-              <img src="/img/Rectangle 100.png" className="img-fluid" alt="Perfume Box Presentation" />
+              <img src="/img/Rectangle 100.png" className="img-fluid" alt="Perfume Box Presentation" data-parallax />
             </div>
           </div>
 
@@ -181,7 +191,7 @@ export default function Home() {
               </ul>
 
               {/* Button */}
-              <Link to="/about" className="perfume-btn" >About Us</Link>
+              <Link href="/about" className="perfume-btn" >About Us</Link>
             </div>
           </div>
         </div>
@@ -189,7 +199,7 @@ export default function Home() {
     </section>
 
     {/* Why Choose Us Section (New) */}
-    <section className="why-choose-us-section py-5">
+    <section className="why-choose-us-section py-5" data-reveal>
       <div className="container py-5">
         {/* Section Title */}
         <div className="row mb-5">
@@ -206,22 +216,22 @@ export default function Home() {
           <div className="col-lg-5 mb-5 mb-lg-0">
             <div className="wcu-images-grid">
               <div className="wcu-img-wrapper wcu-img-large">
-                <img src="/img/Aura1.jpeg" alt="Aura Perfume Detail" />
+                <img src="/img/Aura1.jpeg" alt="Aura Perfume Detail" data-parallax />
               </div>
               <div className="wcu-img-wrapper wcu-img-small-top">
-                <img src="/img/Tuscan-Leather1.jpeg" alt="Tuscan Leather Detail" />
+                <img src="/img/Tuscan-Leather1.jpeg" alt="Tuscan Leather Detail" data-parallax />
               </div>
               <div className="wcu-img-wrapper wcu-img-small-bottom">
-                <img src="/img/Al-Marsoos1.jpeg" alt="Al Marsoos Detail" />
+                <img src="/img/Al-Marsoos1.jpeg" alt="Al Marsoos Detail" data-parallax />
               </div>
             </div>
           </div>
 
           {/* Right Side: Features List */}
           <div className="col-lg-6 offset-lg-1">
-            <div className="row">
+            <div className="row" data-reveal-stagger>
               {/* Feature 1 */}
-              <div className="col-md-6 wcu-feature-item">
+              <div className="col-md-6 wcu-feature-item" data-reveal-item>
                 <div className="wcu-number-step">1</div>
                 <h4 className="wcu-feature-title">Artistic Craftsmanship</h4>
                 <p className="wcu-feature-desc">Every fragrance is thoughtfully crafted with precision, blending tradition
@@ -229,7 +239,7 @@ export default function Home() {
               </div>
 
               {/* Feature 2 */}
-              <div className="col-md-6 wcu-feature-item">
+              <div className="col-md-6 wcu-feature-item" data-reveal-item>
                 <div className="wcu-number-step highlight">2</div>
                 <h4 className="wcu-feature-title">Premium Ingredients</h4>
                 <p className="wcu-feature-desc">We use high-quality, carefully sourced oils and ingredients to ensure rich
@@ -237,7 +247,7 @@ export default function Home() {
               </div>
 
               {/* Feature 3 */}
-              <div className="col-md-6 wcu-feature-item">
+              <div className="col-md-6 wcu-feature-item" data-reveal-item>
                 <div className="wcu-number-step">3</div>
                 <h4 className="wcu-feature-title">Long-Lasting Elegance</h4>
                 <p className="wcu-feature-desc">Our perfumes are designed to stay with you all day, delivering confidence,
@@ -245,7 +255,7 @@ export default function Home() {
               </div>
 
               {/* Feature 4 */}
-              <div className="col-md-6 wcu-feature-item">
+              <div className="col-md-6 wcu-feature-item" data-reveal-item>
                 <div className="wcu-number-step">4</div>
                 <h4 className="wcu-feature-title">Exclusive Fragrance Collection</h4>
                 <p className="wcu-feature-desc">From bold oud blends to soft, elegant aromas â€” each scent is unique, rare,
@@ -258,7 +268,7 @@ export default function Home() {
     </section>
 
     {/* Customer Favorites */}
-    <section className="bg-light py-5">
+    <section className="bg-light py-5" data-reveal>
       <div className="container text-center">
         <h2 className="mb-4">Customer Favorites</h2>
         <p className="text-muted mb-5">Loved by many, curated for you.</p>
@@ -274,7 +284,7 @@ export default function Home() {
     </section>
 
     {/* About Section */}
-    <section className="about-section text-black py-5">
+    <section className="about-section text-black py-5" data-reveal>
       <div className="container text-center">
         <h2 className="display-6 mb-4">The Art of Timeless Fragrance</h2>
         <p className="lead mb-5 mx-auto" style={{maxWidth: "800px"}}>
@@ -283,7 +293,7 @@ export default function Home() {
           We specialize in creating and refining exclusive clones of world-renowned perfumes,
           bringing you luxurious scents that rival the originals in depth and quality.
         </p>
-        <Link to="/about" className="btn btn-outline-light btn-lg" >Find Your Signature Scent</Link>
+        <Link href="/about" className="btn btn-outline-light btn-lg" >Find Your Signature Scent</Link>
       </div>
     </section>
 
@@ -295,16 +305,16 @@ export default function Home() {
       </div> */}
   </main>
   {/* Stats Section */}
-  <section className="stats-section py-5">
+  <section className="stats-section py-5" data-reveal>
     <div className="container px-5 py-5 mx-auto">
       <div className="text-center w-100 mb-5">
         <h1 className="display-5 fw-bold mb-3 text-white">Elegance, confidence, and mystery in every spray.</h1>
         <p className="lead mx-auto text-white" style={{maxWidth: "700px"}}>Whatever cardigan tote bag tumblr hexagon brooklyn
-          asymmetrical gentrify, subway tile poke farm-to-table. Franzen you probably haven't heard of them man bun deep
+          asymmetrical gentrify, subway tile poke farm-to-table. Franzen you probably have not heard of them man bun deep
           jianbing selfies heirloom prism food truck ugh squid celiac humblebrag.</p>
       </div>
-      <div className="row text-center g-4">
-        <div className="col-md-3 col-sm-6 w-full">
+      <div className="row text-center g-4" data-reveal-stagger>
+        <div className="col-md-3 col-sm-6 w-full" data-reveal-item>
           <div className="stat-card p-4 rounded h-100">
             <svg fill="none" className="stat-icon mb-3" viewBox="0 0 24 24">
               <path d="M8 17l4 4 4-4m-4-5v9"></path>
@@ -314,7 +324,7 @@ export default function Home() {
             <p className="text-secondary-light">Downloads</p>
           </div>
         </div>
-        <div className="col-md-3 col-sm-6 w-full">
+        <div className="col-md-3 col-sm-6 w-full" data-reveal-item>
           <div className="stat-card p-4 rounded h-100">
             <svg fill="none" className="stat-icon mb-3" viewBox="0 0 24 24">
               <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
@@ -325,7 +335,7 @@ export default function Home() {
             <p className="text-secondary-light">Users</p>
           </div>
         </div>
-        <div className="col-md-3 col-sm-6 w-full">
+        <div className="col-md-3 col-sm-6 w-full" data-reveal-item>
           <div className="stat-card p-4 rounded h-100">
             <svg fill="none" className="stat-icon mb-3" viewBox="0 0 24 24">
               <path d="M3 18v-6a9 9 0 0118 0v6"></path>
@@ -337,7 +347,7 @@ export default function Home() {
             <p className="text-secondary-light">Files</p>
           </div>
         </div>
-        <div className="col-md-3 col-sm-6 w-full">
+        <div className="col-md-3 col-sm-6 w-full" data-reveal-item>
           <div className="stat-card p-4 rounded h-100">
             <svg fill="none" className="stat-icon mb-3" viewBox="0 0 24 24">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -350,7 +360,7 @@ export default function Home() {
     </div>
   </section>
   {/* FAQ Section (New) */}
-  <section className="faq-section">
+  <section className="faq-section" data-reveal>
     <div className="container">
       <div className="row align-items-center">
         {/* Left Side: Image */}
@@ -460,7 +470,7 @@ export default function Home() {
   </section>
 
   {/* Contact & Map Section */}
-  <section className="contact-section position-relative">
+  <section className="contact-section position-relative" data-reveal>
 
     <div className="map-container w-100 h-100 position-absolute top-0 start-0">
       <iframe
@@ -496,3 +506,5 @@ export default function Home() {
 
  </>
 }
+
+

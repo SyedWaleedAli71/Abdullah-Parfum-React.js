@@ -4,7 +4,7 @@
   {/* Navigation */}
   
   {/* Contact */}
-  <div className="sellingProdct">
+  <div className="sellingProdct" data-reveal>
     <div className="sellingProdctText">
       <h1>Contact Us</h1>
       <p>Have a question, feedback, or need help finding your perfect scent? Get in touch with our fragrance experts â€”
@@ -17,7 +17,7 @@
   {/* Background Images */}
   <div className="bg-image"></div>
 
-  <section className="contact-section">
+  <section className="contact-section" data-reveal>
 
     <div className="glass-container">
 
@@ -34,12 +34,12 @@
           <p>Karachi, Pakistan</p>
 
           <div className="image-box">
-            <img src="/img/FAQs-img.png" alt="Perfume" />
+            <img src="/img/FAQs-img.png" alt="Perfume" data-parallax />
           </div>
         </div>
 
         {/* Contact Form */}
-        <form className="contact-form">
+        <form className="contact-form" data-reveal>
           <input type="text" placeholder="Your Name" required />
           <input type="email" placeholder="Your Email" required />
           <textarea placeholder="Your Message" rows="5" required></textarea>

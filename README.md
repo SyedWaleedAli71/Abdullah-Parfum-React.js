@@ -1,16 +1,33 @@
-# React + Vite
+# Abdullah Parfum
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Abdullah Parfum is a JavaScript Next.js application using the App Router. The existing React pages and public brand assets are retained, with Bootstrap providing the existing responsive layout and interactive controls.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Open [http://localhost:3000](http://localhost:3000).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Available commands
 
-## Expanding the ESLint configuration
+- `npm run dev` starts the development server.
+- `npm run build` creates a production build.
+- `npm start` serves the production build.
+- `npm run lint` runs ESLint.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Routes
+
+- `/` Home
+- `/about` About
+- `/products` Product collection
+- `/products/al-marsoos`, `/products/aura`, `/products/tuscan-leather` Product details
+- `/contact` Contact
+
+MongoDB, authentication, order processing, and other backend features are intentionally not implemented yet.
+
+## Hosting
+
+The existing `firebase.json` is retained from the previous static-site setup and still targets the removed Vite `dist` output. This application has not been configured for Firebase deployment; select and configure a Next.js-compatible host before deploying.

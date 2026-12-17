@@ -1,6 +1,7 @@
-﻿import { Link } from 'react-router-dom'
+import Link from 'next/link'
+import { ArrowUp } from 'lucide-react'
 
-export default function Footer() { return <><footer className="footer-section">
+export default function Footer() { return <><footer className="footer-section" data-reveal>
 
     {/* Newsletter Strip */}
     <div className="container relative-container">
@@ -63,11 +64,11 @@ export default function Footer() { return <><footer className="footer-section">
           <div className="col-lg-2 col-md-4">
             <h5 className="footer-title">Quick Links</h5>
             <ul className="footer-links list-unstyled">
-              <li><Link to="/" >Home</Link></li>
-              <li><Link to="/products" >Shop</Link></li>
-              <li><Link to="/products" >Best Sellers</Link></li>
-              <li><Link to="/about" >About Us</Link></li>
-              <li><Link to="/contact" >Contact Us</Link></li>
+              <li><Link href="/" >Home</Link></li>
+              <li><Link href="/products" >Shop</Link></li>
+              <li><Link href="/products" >Best Sellers</Link></li>
+              <li><Link href="/about" >About Us</Link></li>
+              <li><Link href="/contact" >Contact Us</Link></li>
             </ul>
           </div>
 
@@ -114,5 +115,7 @@ export default function Footer() { return <><footer className="footer-section">
     {/* Copyright */}
     <div className="footer-bottom text-center py-3">
       <p className="mb-0 text-white-50 small">&copy; 2025 [Abdullah Parfum]. All Rights Reserved</p>
+      <a className="back-to-top" href="#top" aria-label="Back to top"><ArrowUp size={17} aria-hidden="true" /></a>
     </div>
   </footer></> }
+
